@@ -1,0 +1,1 @@
+<script setup>defineProps({message:String,type:{type:String,default:'error'}})</script><template><div v-if="message" :class="['alert',type]">{{message}}</div></template>

@@ -1,0 +1,3 @@
+<?php
+use Illuminate\Database\Migrations\Migration;use Illuminate\Database\Schema\Blueprint;use Illuminate\Support\Facades\Schema;
+return new class extends Migration{public function up():void{Schema::create('stock_balances',function(Blueprint $t){$t->id();$t->foreignId('company_id')->constrained()->cascadeOnDelete();$t->foreignId('product_id')->constrained()->cascadeOnDelete();$t->foreignId('stock_location_id')->constrained()->cascadeOnDelete();$t->decimal('quantity',18,3)->default(0);$t->decimal('reserved_quantity',18,3)->default(0);$t->timestamps();$t->unique(['company_id','product_id','stock_location_id'],'stock_balance_unique');});}public function down():void{Schema::dropIfExists('stock_balances');}};

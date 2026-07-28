@@ -1,0 +1,3 @@
+<?php
+use Illuminate\Database\Migrations\Migration;use Illuminate\Database\Schema\Blueprint;use Illuminate\Support\Facades\Schema;
+return new class extends Migration{public function up():void{Schema::create('stock_locations',function(Blueprint $t){$t->id();$t->foreignId('company_id')->constrained()->cascadeOnDelete();$t->foreignId('business_customer_id')->nullable()->constrained()->cascadeOnDelete();$t->foreignId('user_id')->nullable()->constrained()->cascadeOnDelete();$t->string('code');$t->string('name');$t->enum('type',['warehouse','driver','customer'])->index();$t->boolean('is_main')->default(false);$t->boolean('active')->default(true);$t->timestamps();$t->unique(['company_id','code']);});}public function down():void{Schema::dropIfExists('stock_locations');}};

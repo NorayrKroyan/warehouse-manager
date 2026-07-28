@@ -1,0 +1,45 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+/backend/.env
+/frontend/.env
+
+# Dependencies
+/backend/vendor/
+/frontend/node_modules/
+/node_modules/
+
+# Generated frontend
+/frontend/dist/
+
+# Runtime data
+/backend/storage/logs/*
+!/backend/storage/logs/.gitignore
+/backend/storage/framework/cache/data/*
+!/backend/storage/framework/cache/data/.gitignore
+/backend/storage/framework/sessions/*
+!/backend/storage/framework/sessions/.gitignore
+/backend/storage/framework/views/*
+!/backend/storage/framework/views/.gitignore
+
+# Uploaded invoices
+/backend/storage/app/public/invoices/*
+!/backend/storage/app/public/invoices/.gitkeep
+
+# Local backups
+/backup-before-*/
+/backups/
+
+# IDE and operating system
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+
+# Archives and exports
+*.log
+*.sql
+*.zip
+*.tar
+*.gz
